@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ player.name }} - 牌客窝</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0e1a;
+            --bg-card: #151a2d;
+            --bg-hover: #1e2540;
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --accent: #f59e0b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #2d3561;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+        body { 
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #0f1428 50%, #0a0e1a 100%); 
+            min-height: 100vh; 
+            color: var(--text-main);
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .container { position: relative; z-index: 1; }
+        .navbar {
+            background: rgba(21, 26, 45, 0.95) !important;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .card { 
+            background: linear-gradient(135deg, rgba(21, 26, 45, 0.9) 0%, rgba(15, 20, 40, 0.9) 100%); 
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+        }
+        .table { color: var(--text-main); }
+        .table-hover tbody tr:hover { background: var(--bg-hover); }
+        .btn-primary { 
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); 
+            border: none;
+            color: #fff;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+        .btn-primary:hover { 
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+        }
+        .btn-outline-light {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+        }
+        .btn-outline-light:hover {
+            background: var(--bg-hover);
+            border-color: var(--primary);
+            color: var(--primary-light);
+        }
+        .badge { font-size: 0.85em; font-weight: 600; }
+        .bg-primary { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%) !important; color: #fff; }
+        .nav-link { color: var(--text-muted); font-weight: 500; }
+        .nav-link:hover { color: var(--text-main); }
+        .nav-link.active { color: var(--text-main); background: var(--bg-hover); border-radius: 8px; }
+        .stat-box { text-align: center; padding: 2rem; transition: transform 0.3s; }
+        .stat-box:hover { transform: translateY(-3px); }
+        .stat-num { 
+            font-size: 3rem; 
+            font-weight: 700; 
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .stat-label { color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.1em; }
+        .form-control {
+            background: rgba(10, 14, 26, 0.8);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+        }
+        .form-control:focus {
+            background: rgba(10, 14, 26, 0.9);
+            border-color: var(--primary);
+            color: var(--text-main);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+        label { color: var(--text-muted); font-weight: 500; }
+        .alert-info {
+            background: rgba(99,102,241,0.15);
+            border: 1px solid var(--primary);
+            color: var(--primary-light);
+        }
+        .alert-success { 
+            background: rgba(16,185,129,0.15); 
+            border: 1px solid var(--success);
+            color: var(--success);
+        }
+        .alert-danger {
+            background: rgba(239,68,68,0.15);
+            border: 1px solid var(--danger);
+            color: var(--danger);
+        }
+        h5, h4, h3, h2 { color: var(--text-main) !important; }
+        .text-muted { color: var(--text-muted) !important; }
+        .table th {
+            border-bottom: 2px solid var(--border);
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+        .table td { border-color: var(--border); }
+        .player-header {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(245, 158, 11, 0.1) 100%);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        .player-name-large {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--text-main) 0%, var(--primary-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <img src="/static/logo.jpg" alt="牌客窝" style="height: 40px; margin-right: 10px; vertical-align: middle;">
+                牌客窝
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/">玩家列表</a>
+                <a class="nav-link" href="/stats">📊 统计</a>
+                {% if is_logged_in %}
+                    <a class="nav-link" href="/change_password">🔐 修改密码</a>
+                    <a class="nav-link" href="/logout">👋 登出</a>
+                {% else %}
+                    <a class="nav-link" href="/login">🔑 登录</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'danger' if category == 'error' else 'success' }} alert-dismissible fade show">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" style="filter: invert(1);"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- 玩家信息头部 -->
+        <div class="player-header">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="player-name-large mb-2">👤 {{ player.name }}</h1>
+                    <p class="text-muted mb-0">{{ player.notes or '暂无备注' }}</p>
+                </div>
+                <div class="col-md-4 text-end">
+                    {% if is_logged_in %}
+                        <a href="/player/{{ player.id }}/edit" class="btn btn-outline-light">✏️ 编辑资料</a>
+                    {% endif %}
+                    <a href="/" class="btn btn-outline-light ms-2">← 返回列表</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 统计概览 -->
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="card stat-box">
+                    <div class="stat-num">{{ player.games_played }}</div>
+                    <div class="stat-label">🎮 总参赛场次</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card stat-box">
+                    <div class="stat-num">{{ player.first_played.strftime('%Y-%m-%d') if player.first_played else '-' }}</div>
+                    <div class="stat-label">📅 首次参赛</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card stat-box">
+                    <div class="stat-num">{{ player.last_played.strftime('%Y-%m-%d') if player.last_played else '-' }}</div>
+                    <div class="stat-label">📅 最后参赛</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 手动添加场次 -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">➕ 手动添加场次</h5>
+                
+                {% if is_logged_in %}
+                    <form action="/player/{{ player.id }}/add_game" method="POST" class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label">日期</label>
+                            <input type="date" name="date" class="form-control" required value="{{ today }}">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">赛事名称</label>
+                            <input type="text" name="event_name" class="form-control" placeholder="例如：Store Championship">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">备注</label>
+                            <input type="text" name="notes" class="form-control" placeholder="可选">
+                        </div>
+                        <div class="col-md-2 d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary w-100">添加</button>
+                        </div>
+                    </form>
+                {% else %}
+                    <div class="alert alert-info" style="background: rgba(99,102,241,0.15); border: 1px solid var(--primary); color: var(--primary-light);">
+                        🔒 此功能需要管理员登录
+                        <a href="/login" style="color: var(--accent); text-decoration: underline; margin-left: 10px;">立即登录 →</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- 场次列表 -->
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title mb-3">📋 参赛记录 <span class="badge bg-primary ms-2">{{ games|length }} 场</span></h5>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>日期</th>
+                                <th>赛事名称</th>
+                                <th>备注</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for game in games %}
+                            <tr>
+                                <td>{{ game.date.strftime('%Y-%m-%d') }}</td>
+                                <td>{{ game.event_name or '-' }}</td>
+                                <td class="text-muted">{{ game.notes or '-' }}</td>
+                                <td>
+                                    {% if is_logged_in %}
+                                        <form action="/game/{{ game.id }}/delete" method="POST" style="display:inline" onsubmit="return confirm('确定删除这场记录？')">
+                                            <button type="submit" class="btn btn-sm btn-outline-light" style="border-color: var(--danger); color: var(--danger);">删除</button>
+                                        </form>
+                                    {% else %}
+                                        <span class="text-muted" style="font-size: 0.85rem;">🔒</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted">暂无参赛记录</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <footer class="text-center mt-4 py-4 text-muted">
+            <small>© 2026 牌客窝 · 记录每一次成长</small>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
