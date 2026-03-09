@@ -15,15 +15,17 @@
             --primary-light: #818cf8;
             --accent: #f59e0b;
             --text-main: #f8fafc;
-            --text-muted: #94a3b8;
+            --text-muted: #b0b8c8;
             --border: #2d3561;
             --success: #10b981;
+            --danger: #ef4444;
         }
         body { 
             background: linear-gradient(135deg, var(--bg-dark) 0%, #0f1428 50%, #0a0e1a 100%); 
             min-height: 100vh; 
             color: var(--text-main);
             font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            padding-bottom: 3rem;
         }
         body::before {
             content: '';
@@ -39,10 +41,13 @@
             z-index: 0;
         }
         .container { position: relative; z-index: 1; }
+        
+        /* 导航栏 */
         .navbar {
             background: rgba(21, 26, 45, 0.95) !important;
             backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--border);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
         }
         .navbar-brand {
             font-size: 1.5rem;
@@ -52,53 +57,122 @@
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
+        .nav-link { 
+            color: var(--text-muted); 
+            font-weight: 500;
+            transition: all 0.2s;
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+        }
+        .nav-link:hover { 
+            color: var(--text-main);
+            background: var(--bg-hover);
+        }
+        .nav-link.active { 
+            color: var(--text-main); 
+            background: var(--bg-hover);
+        }
+
+        /* 卡片 */
         .card { 
             background: linear-gradient(135deg, rgba(21, 26, 45, 0.9) 0%, rgba(15, 20, 40, 0.9) 100%); 
             border: 1px solid var(--border);
             box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            transition: all 0.3s ease;
         }
-        .stat-card { 
-            text-align: center; 
-            padding: 2.5rem;
-            transition: transform 0.3s;
+        .card:hover {
+            box-shadow: 0 12px 40px rgba(0,0,0,0.5);
         }
-        .stat-card:hover { transform: translateY(-5px); }
-        .stat-number { 
-            font-size: 3.5rem; 
-            font-weight: 700; 
+        .card-title {
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+        .card-body { padding: 1.5rem; }
+
+        /* 英雄区域 */
+        .hero-section {
+            text-align: center;
+            padding: 3rem 0 2rem;
+            margin-bottom: 2rem;
+            animation: fadeInDown 0.6s ease-out;
+        }
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
             background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-        .stat-label { color: var(--text-muted); font-size: 1rem; text-transform: uppercase; letter-spacing: 0.1em; }
-        .table { color: var(--text-main); }
-        .table-hover tbody tr:hover { background: var(--bg-hover); }
-        .nav-link { color: var(--text-muted); font-weight: 500; }
-        .nav-link:hover { color: var(--text-main); }
-        .nav-link.active { color: var(--text-main); background: var(--bg-hover); border-radius: 8px; }
-        .btn-outline-light {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text-main);
+        .hero-subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
         }
-        .btn-outline-light:hover, .btn-outline-light.active {
+
+        /* 统计卡片 */
+        .stat-card { 
+            text-align: center; 
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.5s ease-out backwards;
+        }
+        .stat-card:nth-child(1) { animation-delay: 0.1s; }
+        .stat-card:nth-child(2) { animation-delay: 0.2s; }
+        .stat-card:nth-child(3) { animation-delay: 0.3s; }
+        .stat-card:hover { 
+            transform: translateY(-6px);
+            box-shadow: 0 16px 48px rgba(99, 102, 241, 0.3);
+            border-color: var(--primary);
+        }
+        .stat-number { 
+            font-size: 3rem; 
+            font-weight: 700; 
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+        .stat-label { 
+            color: var(--text-muted); 
+            font-size: 0.9rem; 
+            text-transform: uppercase; 
+            letter-spacing: 0.08em;
+            margin-top: 0.75rem;
+        }
+
+        /* 时间范围选择器 */
+        .time-range-card {
+            animation: fadeInUp 0.5s ease-out;
+            animation-delay: 0.4s;
+            animation-fill-mode: backwards;
+        }
+        .btn-group .btn-outline-light {
+            min-width: 80px;
+            transition: all 0.2s;
+        }
+        .btn-group .btn-outline-light:hover,
+        .btn-group .btn-outline-light.active {
             background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
             border-color: var(--primary);
             color: #fff;
+            transform: translateY(-1px);
         }
-        .time-range-btn { min-width: 80px; }
-        .player-name { 
-            color: var(--primary-light) !important; 
-            font-weight: 600;
-            text-decoration: none !important;
-            transition: all 0.2s;
+
+        /* 表格 */
+        .table { color: var(--text-main); margin-bottom: 0; }
+        .table-hover tbody tr:hover { 
+            background: var(--bg-hover);
+            transition: background 0.2s;
         }
-        .player-name:hover { color: var(--accent) !important; }
-        .badge { font-size: 0.85em; font-weight: 600; }
-        .bg-primary { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%) !important; color: #fff; }
-        h5, h4, h3, h2, .card-title { color: var(--text-main) !important; }
-        .text-muted { color: var(--text-muted) !important; }
         .table th {
             border-bottom: 2px solid var(--border);
             color: var(--text-muted);
@@ -106,21 +180,83 @@
             text-transform: uppercase;
             font-size: 0.75rem;
             letter-spacing: 0.05em;
+            padding: 1rem 0.75rem;
         }
-        .table td { border-color: var(--border); }
-        .hero-section {
-            text-align: center;
-            padding: 2rem 0;
-            margin-bottom: 2rem;
+        .table td { 
+            border-color: var(--border);
+            padding: 1rem 0.75rem;
+            vertical-align: middle;
         }
-        .hero-title {
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-            background: linear-gradient(135deg, var(--text-main) 0%, var(--primary-light) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+        .player-name { 
+            color: var(--primary-light) !important; 
+            font-weight: 600;
+            text-decoration: none !important;
+            transition: all 0.2s;
+        }
+        .player-name:hover { color: var(--accent) !important; }
+
+        /* 徽章 */
+        .badge { 
+            font-size: 0.85em; 
+            font-weight: 600;
+            padding: 0.5em 0.8em;
+            border-radius: 8px;
+        }
+        .bg-primary { 
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%) !important; 
+            color: #fff;
+        }
+
+        /* 按钮 */
+        .btn-outline-light {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            border-radius: 8px;
+        }
+
+        /* 可访问性 */
+        .btn:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        /* 动画 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 页脚 */
+        footer {
+            border-top: 1px solid var(--border);
+            margin-top: 3rem;
+        }
+
+        /* 移动端 */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 1.8rem; }
+            .stat-number { font-size: 2.2rem; }
+            .card-body { padding: 1rem; }
+            .table th, .table td { padding: 0.75rem 0.5rem; }
+            .btn-group { flex-wrap: wrap; }
+            .time-range-btn { min-width: 70px; font-size: 0.9rem; }
         }
     </style>
 </head>
@@ -141,14 +277,14 @@
     <div class="container mt-4">
         <div class="hero-section">
             <h1 class="hero-title">📈 数据统计中心</h1>
-            <p class="text-muted">洞察牌手表现，发现最强王者</p>
+            <p class="hero-subtitle">洞察牌手表现，发现最强王者</p>
         </div>
 
         <!-- 时间范围选择 -->
-        <div class="card mb-4">
+        <div class="card mb-4 time-range-card">
             <div class="card-body">
                 <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
-                    <h5 class="mb-0">📅 统计范围</h5>
+                    <h5 class="mb-0" style="font-size: 1.1rem; font-weight: 600;">📅 统计范围</h5>
                     <div class="btn-group" role="group">
                         <a href="/stats?range=all" class="btn btn-outline-light time-range-btn {{ 'active' if time_range == 'all' else '' }}">全部</a>
                         <a href="/stats?range=week" class="btn btn-outline-light time-range-btn {{ 'active' if time_range == 'week' else '' }}">本周</a>
@@ -183,39 +319,41 @@
         </div>
 
         <!-- 最活跃玩家 -->
-        <div class="card mb-4">
+        <div class="card mb-4" style="animation: fadeInUp 0.5s ease-out backwards; animation-delay: 0.5s;">
             <div class="card-body">
                 <h5 class="card-title">🏆 最活跃玩家 TOP 5</h5>
-                <table class="table table-hover">
-                    <thead>
-                        <tr>
-                            <th>排名</th>
-                            <th>玩家</th>
-                            <th>参赛场次</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for ps in top_players %}
-                        <tr>
-                            <td>
-                                {% if loop.index == 1 %}🥇
-                                {% elif loop.index == 2 %}🥈
-                                {% elif loop.index == 3 %}🥉
-                                {% else %}#{{ loop.index }}{% endif %}
-                            </td>
-                            <td><a href="/player/{{ ps.player.id }}" class="player-name">{{ ps.player.name }}</a></td>
-                            <td><span class="badge bg-primary">{{ ps.games_count }} 场</span></td>
-                        </tr>
-                        {% else %}
-                        <tr><td colspan="3" class="text-center text-muted">暂无数据</td></tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>排名</th>
+                                <th>玩家</th>
+                                <th>参赛场次</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for ps in top_players %}
+                            <tr style="animation: fadeInUp 0.4s ease-out backwards; animation-delay: {{ loop.index * 0.05 }}s;">
+                                <td>
+                                    {% if loop.index == 1 %}🥇
+                                    {% elif loop.index == 2 %}🥈
+                                    {% elif loop.index == 3 %}🥉
+                                    {% else %}#{{ loop.index }}{% endif %}
+                                </td>
+                                <td><a href="/player/{{ ps.player.id }}" class="player-name">{{ ps.player.name }}</a></td>
+                                <td><span class="badge bg-primary">{{ ps.games_count }} 场</span></td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="3" class="text-center text-muted">暂无数据</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
 
         <!-- 完整排行榜 -->
-        <div class="card">
+        <div class="card" style="animation: fadeInUp 0.5s ease-out backwards; animation-delay: 0.6s;">
             <div class="card-body">
                 <h5 class="card-title">📋 完整排行榜</h5>
                 <div class="table-responsive">
@@ -231,7 +369,7 @@
                         </thead>
                         <tbody>
                             {% for ps in player_stats %}
-                            <tr>
+                            <tr style="animation: fadeInUp 0.4s ease-out backwards; animation-delay: {{ loop.index * 0.03 }}s;">
                                 <td>#{{ loop.index }}</td>
                                 <td><a href="/player/{{ ps.player.id }}" class="player-name">{{ ps.player.name }}</a></td>
                                 <td><span class="badge bg-primary">{{ ps.games_count }} 场</span></td>
@@ -247,7 +385,7 @@
             </div>
         </div>
         
-        <footer class="text-center mt-4 py-4 text-muted">
+        <footer class="text-center py-4 text-muted">
             <small>© 2026 牌客窝 · 数据驱动成长</small>
         </footer>
     </div>

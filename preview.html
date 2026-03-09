@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎴 牌客窝 - 优化预览</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0e1a;
+            --bg-card: #151a2d;
+            --bg-hover: #1e2540;
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --accent: #f59e0b;
+            --text-main: #f8fafc;
+            --text-muted: #b0b8c8;
+            --border: #2d3561;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+        body { 
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #0f1428 50%, #0a0e1a 100%); 
+            min-height: 100vh; 
+            color: var(--text-main);
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            padding: 2rem 0;
+        }
+        .container { max-width: 1200px; }
+        
+        /* 页面标题优化 */
+        .page-header {
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+        .page-subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* 统计卡片 */
+        .stat-card {
+            background: linear-gradient(135deg, rgba(21, 26, 45, 0.9) 0%, rgba(15, 20, 40, 0.9) 100%);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+        }
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 48px rgba(99, 102, 241, 0.3);
+            border-color: var(--primary);
+        }
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .stat-value {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-top: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* 优化表格 */
+        .table-container {
+            background: rgba(21, 26, 45, 0.6);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+        }
+        .table {
+            color: var(--text-main);
+            margin-bottom: 0;
+        }
+        .table th {
+            border-bottom: 2px solid var(--border);
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            padding: 1rem 0.75rem;
+        }
+        .table td {
+            padding: 1rem 0.75rem;
+            vertical-align: middle;
+            border-bottom: 1px solid var(--border);
+        }
+        .table-hover tbody tr:hover {
+            background: var(--bg-hover);
+        }
+        .player-name {
+            color: var(--primary-light) !important;
+            font-weight: 600;
+            text-decoration: none !important;
+            transition: all 0.2s;
+        }
+        .player-name:hover {
+            color: var(--accent) !important;
+        }
+
+        /* 胜率进度条 */
+        .win-rate-bar {
+            height: 8px;
+            border-radius: 4px;
+            background: rgba(255,255,255,0.1);
+            overflow: hidden;
+        }
+        .win-rate-fill {
+            height: 100%;
+            border-radius: 4px;
+            background: linear-gradient(90deg, var(--success), var(--primary));
+            transition: width 0.5s ease;
+        }
+
+        /* 按钮优化 */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border: none;
+            color: #fff;
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+            transition: all 0.2s ease;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+        }
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        /* Focus 状态 - 可访问性 */
+        .btn:focus-visible,
+        .form-control:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        /* 动画 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .stat-card, .table-container {
+            animation: fadeInUp 0.5s ease-out;
+        }
+        .stat-card:nth-child(2) { animation-delay: 0.1s; }
+        .stat-card:nth-child(3) { animation-delay: 0.2s; }
+        .stat-card:nth-child(4) { animation-delay: 0.3s; }
+
+        /* 徽章优化 */
+        .badge {
+            padding: 0.5em 0.8em;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+        .bg-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%) !important;
+        }
+
+        /* 移动端优化 */
+        @media (max-width: 768px) {
+            .page-title { font-size: 1.8rem; }
+            .stat-value { font-size: 2.2rem; }
+            .table-container { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 页面标题 -->
+        <div class="page-header">
+            <h1 class="page-title">🎴 牌客窝</h1>
+            <p class="page-subtitle">万智牌玩家参赛统计系统</p>
+        </div>
+
+        <!-- 统计卡片 -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-value">24</div>
+                    <div class="stat-label">总玩家数</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <div class="stat-icon">🎮</div>
+                    <div class="stat-value">156</div>
+                    <div class="stat-label">总对局数</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">本月赛事</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 玩家表格 -->
+        <div class="table-container">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 style="margin: 0; font-weight: 600;">📊 玩家排行</h4>
+                <button class="btn btn-primary">➕ 添加玩家</button>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>排名</th>
+                            <th>玩家</th>
+                            <th>参赛次数</th>
+                            <th>胜率</th>
+                            <th>最近参赛</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge bg-primary">🥇 1</span></td>
+                            <td><a href="#" class="player-name">小板</a></td>
+                            <td>28</td>
+                            <td style="width: 200px;">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="win-rate-bar" style="flex: 1;">
+                                        <div class="win-rate-fill" style="width: 75%;"></div>
+                                    </div>
+                                    <span style="color: var(--success); font-weight: 600;">75%</span>
+                                </div>
+                            </td>
+                            <td style="color: var(--text-muted);">2026-03-01</td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-light" style="border-radius: 8px;">编辑</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge" style="background: linear-gradient(135deg, #94a3b8, #64748b);">🥈 2</span></td>
+                            <td><a href="#" class="player-name">张三</a></td>
+                            <td>22</td>
+                            <td style="width: 200px;">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="win-rate-bar" style="flex: 1;">
+                                        <div class="win-rate-fill" style="width: 68%;"></div>
+                                    </div>
+                                    <span style="color: var(--success); font-weight: 600;">68%</span>
+                                </div>
+                            </td>
+                            <td style="color: var(--text-muted);">2026-02-28</td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-light" style="border-radius: 8px;">编辑</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge" style="background: linear-gradient(135deg, #cd7f32, #b87333);">🥉 3</span></td>
+                            <td><a href="#" class="player-name">李四</a></td>
+                            <td>19</td>
+                            <td style="width: 200px;">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="win-rate-bar" style="flex: 1;">
+                                        <div class="win-rate-fill" style="width: 62%;"></div>
+                                    </div>
+                                    <span style="color: var(--success); font-weight: 600;">62%</span>
+                                </div>
+                            </td>
+                            <td style="color: var(--text-muted);">2026-02-27</td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-light" style="border-radius: 8px;">编辑</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 优化说明 -->
+        <div class="mt-5" style="background: rgba(21, 26, 45, 0.6); border-radius: 16px; padding: 2rem; border: 1px solid var(--border);">
+            <h4 style="font-weight: 600; margin-bottom: 1.5rem;">✨ 本次优化亮点</h4>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="d-flex gap-3">
+                        <span style="font-size: 1.5rem;">🎨</span>
+                        <div>
+                            <strong style="color: var(--primary-light);">视觉层次</strong>
+                            <p style="color: var(--text-muted); margin: 0.25rem 0 0 0; font-size: 0.9rem;">更大的标题、统计卡片、呼吸感间距</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="d-flex gap-3">
+                        <span style="font-size: 1.5rem;">♿</span>
+                        <div>
+                            <strong style="color: var(--primary-light);">可访问性</strong>
+                            <p style="color: var(--text-muted); margin: 0.25rem 0 0 0; font-size: 0.9rem;">增强的 focus 状态、更好的对比度</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="d-flex gap-3">
+                        <span style="font-size: 1.5rem;">📱</span>
+                        <div>
+                            <strong style="color: var(--primary-light);">响应式设计</strong>
+                            <p style="color: var(--text-muted); margin: 0.25rem 0 0 0; font-size: 0.9rem;">移动端自适应、卡片式布局</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="d-flex gap-3">
+                        <span style="font-size: 1.5rem;">✨</span>
+                        <div>
+                            <strong style="color: var(--primary-light);">微交互</strong>
+                            <p style="color: var(--text-muted); margin: 0.25rem 0 0 0; font-size: 0.9rem;">悬停动画、点击反馈、渐入效果</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
